@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dopamine Maxxing — Adolescent Group</title>
+<meta name="description" content="The five mechanisms in the reward loop: reward prediction error, variable ratio, receptor downregulation, adolescent peak, wanting vs. liking. Chest-open, myth-bust, RPG stat-sheet chassis. With citations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; padding: 0; background: #0a0014; }</style>
+</head>
+<body>
+  <div class="dopamine-maxxing">
+<style>
+  .dopamine-maxxing {
+    --bg: #0a0014;
+    --ink: #f5f1e8;
+    --pink: #ff2e9a;
+    --cyan: #00f0ff;
+    --lime: #c8ff00;
+    --gold: #ffd23f;
+    --red: #ff3344;
+    --surface: #14001f;
+    --surface-2: #1f0030;
+    --border: #ff2e9a;
+    --muted: rgba(245, 241, 232, 0.6);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 46, 154, 0.35), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.3), transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(200, 255, 0, 0.18), transparent 50%),
+      linear-gradient(180deg, #0a0014 0%, #1a0033 40%, #220047 100%);
+    padding-bottom: 2rem;
+  }
+
+  .dopamine-maxxing *,
+  .dopamine-maxxing *::before,
+  .dopamine-maxxing *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* ============= MARQUEE ============= */
+  .marquee {
+    background: var(--lime);
+    color: #000;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 3px solid #000;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 0;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: scroll 32s linear infinite;
+    padding-left: 100%;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+  .marquee span { padding: 0 1.5rem; }
+  .marquee .dot { color: var(--pink); }
+
+  /* ============= HERO ============= */
+  .hero {
+    position: relative;
+    padding: 3rem 1.5rem 1rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(2.6rem, 10vw, 7rem);
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--pink) 55%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+      0 0 30px rgba(255, 46, 154, 0.6),
+      0 0 60px rgba(0, 240, 255, 0.3);
+    filter: drop-shadow(4px 4px 0 #000);
+    animation: wobble 4s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-1deg) scale(1); }
+    50% { transform: rotate(1deg) scale(1.02); }
+  }
+
+  .hero .deck {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(0.95rem, 2.3vw, 1.35rem);
+    color: var(--ink);
+    margin-top: 0.8rem;
+    letter-spacing: 0.15em;
+    opacity: 0.85;
+  }
+  .hero .deck .blink { color: var(--lime); animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ============= STAT SHEET (HERO) ============= */
+  .stat-sheet-wrap {
+    max-width: 1100px;
+    margin: 2rem auto 3rem;
+    padding: 0 1rem;
+  }
+
+  .stat-sheet {
+    background:
+      radial-gradient(ellipse at center bottom, rgba(0, 240, 255, 0.2), transparent 60%),
+      linear-gradient(180deg, rgba(255, 46, 154, 0.08), rgba(0, 0, 0, 0.4));
+    border: 3px dashed var(--cyan);
+    border-radius: 18px;
+    padding: 1.5rem 1.2rem 1.4rem;
+    box-shadow:
+      0 0 40px rgba(0, 240, 255, 0.4),
+      inset 0 0 80px rgba(255, 46, 154, 0.18);
+    position: relative;
+  }
+
+  .ss-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed rgba(255, 46, 154, 0.4);
+  }
+  .ss-banner .ss-chip {
+    background: #000;
+    border: 2px solid var(--pink);
+    padding: 0.35rem 0.7rem;
+    border-radius: 3px;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--cyan);
+  }
+  .ss-banner .ss-chip small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+    margin-top: 1px;
+    letter-spacing: 0.08em;
+  }
+  .ss-chip.cyan  { border-color: var(--cyan); box-shadow: 3px 3px 0 var(--pink); color: var(--cyan); }
+  .ss-chip.lime  { border-color: var(--lime); box-shadow: 3px 3px 0 var(--pink); color: var(--lime); }
+  .ss-chip.gold  { border-color: var(--gold); box-shadow: 3px 3px 0 var(--cyan); color: var(--gold); }
+  .ss-chip.red   { border-color: var(--red);  box-shadow: 3px 3px 0 var(--lime); color: var(--red); background: #1a0000; }
+
+  .ss-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.9fr) minmax(0, 0.9fr);
+    gap: 1.2rem;
+    align-items: stretch;
+  }
+
+  /* portrait column */
+  .ss-portrait-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0.3rem;
+  }
+  .ss-portrait {
+    position: relative;
+    width: clamp(140px, 60%, 220px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, #ff8acb, #7a0044 70%, #2a0018);
+    border: 4px solid var(--gold);
+    box-shadow:
+      0 0 0 6px #000,
+      0 0 30px rgba(255, 210, 63, 0.9),
+      0 0 60px rgba(255, 46, 154, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(3rem, 9vw, 5rem);
+    line-height: 1;
+    animation: bob 3.6s ease-in-out infinite;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+  .ss-portrait::after {
+    content: 'LVL 99';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #000;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 #000;
+  }
+  .ss-class {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(1rem, 2.4vw, 1.5rem);
+    line-height: 1.05;
+    background: linear-gradient(180deg, var(--lime) 0%, var(--gold) 60%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 #000);
+    letter-spacing: 0.03em;
+    margin-top: 1.1rem;
+  }
+  .ss-class small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    margin-top: 0.4rem;
+    -webkit-text-fill-color: var(--muted);
+  }
+  .ss-aura {
+    margin-top: 0.5rem;
+    font-family: 'Bungee', sans-serif;
+    color: var(--lime);
+    text-shadow: 0 0 12px var(--lime), 2px 2px 0 #000;
+    font-size: clamp(0.9rem, 2.2vw, 1.3rem);
+    line-height: 1.1;
+  }
+  .ss-aura small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--red);
+    text-shadow: none;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* stats column */
+  .ss-stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.2rem 0;
+  }
+  .ss-stat {
+    background: rgba(0, 0, 0, 0.45);
+    border: 2px solid var(--pink);
+    border-radius: 3px;
+    padding: 0.6rem 0.8rem;
+    box-shadow: 3px 3px 0 var(--cyan);
+    position: relative;
+  }
+  .ss-stat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  .ss-stat-head .ss-stat-name { color: var(--ink); }
+  .ss-stat-head .ss-stat-val { color: var(--lime); text-shadow: 0 0 10px var(--lime); }
+  .ss-bar-track {
+    position: relative;
+    height: 14px;
+    background: rgba(255, 46, 154, 0.15);
+    border: 1px solid var(--pink);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .ss-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lime), var(--cyan));
+    box-shadow: 0 0 12px var(--lime);
+    transition: width 0.5s ease;
+  }
+  .ss-bar-undertick {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+  }
+  .ss-stat-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+  .ss-stat-foot .ss-foot-l { color: var(--cyan); }
+  .ss-stat-foot .ss-foot-r { color: var(--red); }
+
+  /* inventory column */
+  .ss-inventory-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.2rem 0;
+  }
+  .ss-inv-head {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold);
+    text-align: center;
+    margin-bottom: 0.1rem;
+  }
+  .ss-inv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  .ss-inv-slot {
+    background: rgba(0, 0, 0, 0.55);
+    border: 2px solid var(--pink);
+    border-radius: 4px;
+    padding: 0.7rem 0.4rem 0.55rem;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--cyan);
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    position: relative;
+  }
+  .ss-inv-slot .ss-inv-icon {
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    line-height: 1;
+    filter: drop-shadow(0 0 8px rgba(255, 210, 63, 0.7));
+  }
+  .ss-inv-slot .ss-inv-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .ss-inv-slot .ss-inv-tag {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--lime);
+    letter-spacing: 0.08em;
+  }
+
+  /* floating decoration in stat sheet */
+  .ss-float {
+    position: absolute;
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(0.7rem, 1.6vw, 1rem);
+    color: var(--gold);
+    text-shadow: 0 0 12px var(--gold), 2px 2px 0 #000;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50%      { transform: translateY(-12px) rotate(6deg); }
+  }
+
+  .ss-warn {
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 2px dashed rgba(255, 46, 154, 0.4);
+    text-align: center;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--red);
+    text-shadow: 0 0 10px var(--red);
+  }
+
+  /* ============= CONTAINER + NAV ============= */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 3px solid var(--pink);
+    padding-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--cyan);
+    text-shadow: 3px 3px 0 #000, 0 0 20px var(--cyan);
+    letter-spacing: 0.04em;
+  }
+  .section-header .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+  }
+  .section-header .meta kbd {
+    font-family: inherit;
+    background: #000;
+    border: 1px solid var(--pink);
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.65rem;
+    color: var(--pink);
+  }
+
+  .nav-pads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+  .nav-pad {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--ink);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font: inherit;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    box-shadow: 4px 4px 0 var(--cyan);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .nav-pad .pad-num {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--cyan);
+    letter-spacing: 0.18em;
+    margin-bottom: 0.3rem;
+  }
+  .nav-pad:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--lime);
+    background: var(--surface-2);
+  }
+  .nav-pad.active {
+    background: linear-gradient(135deg, #ff2e9a 0%, #00f0ff 100%);
+    color: #000;
+    box-shadow: 4px 4px 0 var(--lime), 0 0 30px rgba(255, 46, 154, 0.6);
+  }
+  .nav-pad.active .pad-num { color: #000; }
+
+  /* ============= PAGES ============= */
+  .page { display: none; animation: fadein 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .timing-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+  }
+
+  h3.page-h {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    color: var(--pink);
+    text-shadow: 2px 2px 0 #000, 0 0 18px var(--pink);
+    letter-spacing: 0.03em;
+    margin: 2rem 0 1rem;
+  }
+
+  p.body {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+  p.body strong { color: var(--lime); font-weight: 800; }
+  p.body em { color: var(--cyan); font-style: normal; }
+
+  .callout {
+    background: var(--surface);
+    border: 2px solid var(--cyan);
+    border-left-width: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  .callout .callout-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+  }
+  .callout p { font-family: 'Inter', sans-serif; font-weight: 600; line-height: 1.6; }
+  .callout.warm { border-color: var(--gold); box-shadow: 4px 4px 0 var(--cyan); }
+  .callout.warm .callout-label { color: var(--gold); }
+  .callout.red { border-color: var(--red); box-shadow: 4px 4px 0 var(--lime); }
+  .callout.red .callout-label { color: var(--red); }
+
+  .divider {
+    border: none;
+    border-top: 2px dashed var(--pink);
+    margin: 2rem 0;
+    opacity: 0.6;
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 0.8rem; }
+  .step {
+    display: flex;
+    gap: 1rem;
+    background: var(--surface);
+    border: 2px solid var(--pink);
+    padding: 1rem 1.2rem;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--cyan);
+  }
+  .step-num {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    text-shadow: 0 0 12px var(--gold), 2px 2px 0 #000;
+    min-width: 40px;
+  }
+  .step-q { font-family: 'Inter', sans-serif; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.5; }
+  .step-hint { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+  /* ============= MECHANISM PADS (SCIENCE PAGE) ============= */
+  .mech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.9rem;
+    margin: 1.5rem 0;
+  }
+  .mech-pad {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--ink);
+    padding: 1.2rem 1rem 1.5rem;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    min-height: 130px;
+    box-shadow: 4px 4px 0 var(--cyan);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mech-pad::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255, 46, 154, 0.15) 100%);
+    pointer-events: none;
+  }
+  .mech-pad:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--lime);
+    background: var(--surface-2);
+  }
+  .mech-pad .mech-key {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.7rem;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold);
+  }
+  .mech-pad .mech-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--cyan);
+    letter-spacing: 0.18em;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .mech-pad .mech-title {
+    font-family: 'Bungee', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .mech-pad .mech-status {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--lime);
+    text-shadow: 0 0 8px var(--lime);
+    margin-top: 0.7rem;
+  }
+  .mech-pad.open {
+    background: linear-gradient(135deg, rgba(255, 46, 154, 0.25) 0%, rgba(0, 240, 255, 0.15) 100%);
+    border-color: var(--lime);
+    box-shadow: 4px 4px 0 var(--lime), 0 0 30px rgba(200, 255, 0, 0.4);
+  }
+
+  .mech-detail {
+    background: var(--surface);
+    border: 2px solid var(--lime);
+    border-radius: 3px;
+    padding: 1.4rem 1.5rem;
+    margin: 0.5rem 0 1.5rem;
+    box-shadow: 5px 5px 0 var(--pink);
+    display: none;
+  }
+  .mech-detail.show { display: block; animation: fadein 0.35s ease; }
+  .mech-detail h4 {
+    font-family: 'Bungee', sans-serif;
+    color: var(--gold);
+    text-shadow: 2px 2px 0 #000, 0 0 14px var(--gold);
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+  .mech-detail p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+    color: var(--ink);
+  }
+  .mech-detail p strong { color: var(--lime); }
+  .mech-detail p em { color: var(--cyan); font-style: normal; }
+  .mech-detail .aside {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 4px solid var(--gold);
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 0.92rem;
+  }
+  .mech-detail .citation {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--pink);
+    padding-top: 0.7rem;
+    margin-top: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  .mech-detail .caveat {
+    background: rgba(255, 51, 68, 0.12);
+    border-left: 4px solid var(--red);
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--red);
+    line-height: 1.55;
+  }
+
+  /* ============= MYTH BUST ============= */
+  .game-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+  }
+  .game-counter { font-family: 'Bungee', sans-serif; color: var(--gold); }
+  .game-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 46, 154, 0.15);
+    border: 1px solid var(--pink);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .game-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--cyan), var(--lime));
+    box-shadow: 0 0 12px var(--lime);
+    width: 0;
+    transition: width 0.4s ease;
+  }
+  .game-score-display { color: var(--lime); font-family: 'Bungee', sans-serif; }
+
+  .scenario-card {
+    background: var(--surface);
+    border: 2px solid var(--cyan);
+    border-radius: 3px;
+    padding: 1.5rem;
+    box-shadow: 5px 5px 0 var(--pink);
+  }
+  .scenario-setup {
+    font-family: 'Bungee', sans-serif;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.7rem;
+  }
+  .scenario-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 1.3rem;
+  }
+  .vote-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .vote-btn {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--pink);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--cyan);
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+  }
+  .vote-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--lime);
+  }
+  .vote-btn:disabled { cursor: default; opacity: 0.7; }
+  .vote-btn.correct {
+    background: linear-gradient(135deg, var(--lime), var(--cyan));
+    color: #000;
+    border-color: var(--lime);
+    box-shadow: 4px 4px 0 var(--gold);
+    opacity: 1;
+  }
+  .vote-btn.wrong {
+    background: var(--red);
+    color: #000;
+    border-color: var(--red);
+    box-shadow: 4px 4px 0 var(--pink);
+    opacity: 0.85;
+  }
+  .reveal-panel {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px dashed var(--cyan);
+    border-radius: 3px;
+    display: none;
+  }
+  .reveal-panel.show { display: block; animation: fadein 0.3s ease; }
+  .reveal-verdict {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .reveal-verdict.is-fact { color: var(--lime); text-shadow: 0 0 14px var(--lime); }
+  .reveal-verdict.is-myth { color: var(--red); text-shadow: 0 0 14px var(--red); }
+  .reveal-why { font-family: 'Inter', sans-serif; font-weight: 600; line-height: 1.6; color: var(--ink); margin-bottom: 0.7rem; }
+  .reveal-citation { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  .game-controls { margin-top: 1.2rem; }
+  .game-next-btn {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--lime);
+    background: var(--surface);
+    color: var(--lime);
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--pink);
+    transition: transform 0.08s ease;
+  }
+  .game-next-btn:hover { transform: translate(-2px, -2px); }
+
+  /* ============= DISCUSSION ============= */
+  .questions { display: flex; flex-direction: column; gap: 1rem; }
+  .question {
+    background: var(--surface);
+    border: 2px solid var(--gold);
+    padding: 1.1rem 1.3rem;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--cyan);
+  }
+  .question-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .question-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  .question-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    line-height: 1.55;
+  }
+
+  /* ============= CLOSING / OPTIONS ============= */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.9rem;
+    margin: 1.3rem 0;
+  }
+  .option {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--pink);
+    padding: 1.1rem 1.1rem 1.3rem;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    box-shadow: 4px 4px 0 var(--cyan);
+    border-radius: 3px;
+    min-height: 130px;
+  }
+  .option:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--lime);
+    background: var(--surface-2);
+  }
+  .option.selected {
+    background: linear-gradient(135deg, var(--lime), var(--cyan));
+    color: #000;
+    border-color: var(--gold);
+    box-shadow: 4px 4px 0 var(--gold), 0 0 30px rgba(200, 255, 0, 0.5);
+  }
+  .option-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .option.selected .option-label { color: #000; }
+  .option-desc {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+  .option.selected .option-desc { color: #000; }
+
+  /* ============= PAGE NAV BAR ============= */
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2.5rem 0 1rem;
+    flex-wrap: wrap;
+  }
+  .page-nav button {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    padding: 0.7rem 1.2rem;
+    border: 2px solid var(--pink);
+    background: var(--surface);
+    color: var(--pink);
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--cyan);
+    transition: transform 0.08s ease;
+  }
+  .page-nav button:hover { transform: translate(-2px, -2px); }
+  .page-nav button.ghost {
+    border-color: var(--muted);
+    color: var(--muted);
+    box-shadow: 4px 4px 0 transparent;
+    cursor: default;
+  }
+
+  /* ============= FOOTER ============= */
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    text-align: center;
+    border-top: 1px solid var(--pink);
+  }
+  footer strong { color: var(--lime); }
+
+  /* ============= CHEST OPEN ============= */
+  .chest-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin: 1.2rem 0 1.5rem;
+  }
+  .ch-stat {
+    background: #000;
+    border: 2px solid var(--pink);
+    border-radius: 3px;
+    padding: 0.7rem 0.8rem;
+    box-shadow: 4px 4px 0 var(--cyan);
+    text-align: center;
+  }
+  .ch-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+    margin-bottom: 0.25rem;
+  }
+  .ch-stat-val {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .ch-multi-val { color: var(--gold); text-shadow: 0 0 12px var(--gold); }
+  .ch-streak-val { color: var(--pink); text-shadow: 0 0 10px var(--pink); }
+  .ch-score-val { color: var(--lime); text-shadow: 0 0 12px var(--lime); }
+
+  .chest-stage {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 210, 63, 0.22), transparent 60%),
+      linear-gradient(180deg, rgba(0,0,0,0.5), rgba(34, 0, 71, 0.6));
+    border: 3px solid var(--cyan);
+    border-radius: 18px;
+    padding: 1.5rem 1.2rem 1.2rem;
+    box-shadow:
+      0 0 40px rgba(0, 240, 255, 0.4),
+      inset 0 0 80px rgba(255, 46, 154, 0.18);
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+  }
+
+  .ch-flash {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 6;
+  }
+
+  .ch-loot-area {
+    position: relative;
+    min-height: 180px;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .ch-chest {
+    display: inline-block;
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    line-height: 1;
+    filter: drop-shadow(0 0 18px rgba(255, 210, 63, 0.7));
+    animation: chest-bob 2.2s ease-in-out infinite;
+  }
+  .ch-chest.opened { animation: chest-pop 0.6s ease forwards; }
+  @keyframes chest-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes chest-pop {
+    0% { transform: scale(1) rotate(0); }
+    40% { transform: scale(1.25) rotate(-5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .ch-loot-display {
+    margin-top: 0.6rem;
+    min-height: 64px;
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--gold);
+    text-shadow: 0 0 18px var(--gold), 3px 3px 0 #000;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    animation: loot-rise 0.6s ease;
+  }
+  .ch-loot-display.empty { color: var(--muted); text-shadow: none; font-size: 1.2rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.1em; }
+  .ch-loot-display.rare { color: var(--cyan); text-shadow: 0 0 18px var(--cyan), 3px 3px 0 #000; }
+  .ch-loot-display.jackpot {
+    color: var(--lime);
+    text-shadow: 0 0 22px var(--lime), 3px 3px 0 #000;
+    animation: jackpot-pulse 0.9s ease infinite;
+  }
+  @keyframes loot-rise {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes jackpot-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .ch-open-btn {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 1.5rem;
+    border: 3px solid var(--gold);
+    background: var(--surface);
+    color: var(--gold);
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--pink), 0 0 18px rgba(255, 210, 63, 0.5);
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+    margin-top: 0.3rem;
+  }
+  .ch-open-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--lime);
+  }
+  .ch-open-btn:disabled { opacity: 0.5; cursor: default; }
+
+  .ch-scenario {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(0,0,0,0.45);
+    border: 2px solid var(--pink);
+    border-left-width: 8px;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--cyan);
+    text-align: left;
+    display: none;
+  }
+  .ch-scenario.show { display: block; animation: fadein 0.4s ease; }
+  .ch-scenario-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--pink);
+    margin-bottom: 0.5rem;
+  }
+  .ch-scenario-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 1rem;
+  }
+
+  .ch-bumpers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .ch-bumper {
+    position: relative;
+    font-family: 'Bungee', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    border: 3px solid var(--pink);
+    padding: 1.1rem 0.4rem 0.85rem;
+    border-radius: 22px 22px 6px 6px;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.18s ease;
+    box-shadow: 4px 4px 0 var(--cyan), inset 0 0 18px rgba(255, 46, 154, 0.25);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    overflow: hidden;
+  }
+  .ch-bumper::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 60%;
+    height: 12px;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.25), transparent);
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ch-bumper:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--lime), inset 0 0 18px rgba(200, 255, 0, 0.25);
+  }
+  .ch-bumper:disabled { cursor: default; }
+  .ch-bumper-icon {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+    filter: drop-shadow(0 0 6px rgba(255, 46, 154, 0.7));
+  }
+  .ch-bumper-label {
+    display: block;
+    color: var(--ink);
+    font-size: 0.65rem;
+  }
+  .ch-bumper.hit {
+    background: linear-gradient(135deg, var(--lime), var(--gold));
+    color: #000;
+    border-color: var(--lime);
+    box-shadow: 4px 4px 0 var(--gold), 0 0 40px var(--lime), inset 0 0 20px rgba(255, 255, 255, 0.4);
+    animation: pop 0.45s ease;
+  }
+  .ch-bumper.hit .ch-bumper-label { color: #000; }
+  .ch-bumper.correct-flash {
+    background: linear-gradient(135deg, var(--cyan), var(--lime));
+    color: #000;
+    border-color: var(--cyan);
+    box-shadow: 4px 4px 0 var(--lime), 0 0 40px var(--cyan);
+    animation: pop 0.45s ease;
+  }
+  .ch-bumper.correct-flash .ch-bumper-label { color: #000; }
+  .ch-bumper.miss {
+    background: var(--red);
+    border-color: var(--red);
+    color: #000;
+    box-shadow: 4px 4px 0 var(--pink), 0 0 20px var(--red);
+    animation: shake 0.4s ease;
+  }
+  .ch-bumper.miss .ch-bumper-label { color: #000; }
+  @keyframes pop {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.15); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+
+  .ch-reveal {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    background: rgba(0,0,0,0.55);
+    border: 1px dashed var(--cyan);
+    border-radius: 3px;
+    display: none;
+  }
+  .ch-reveal.show { display: block; animation: fadein 0.3s ease; }
+  .ch-reveal .ch-verdict {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+  .ch-reveal.is-hit .ch-verdict { color: var(--lime); text-shadow: 0 0 12px var(--lime); }
+  .ch-reveal.is-miss .ch-verdict { color: var(--red); text-shadow: 0 0 12px var(--red); }
+  .ch-reveal .ch-why {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .ch-controls { margin: 0 0 1rem; }
+
+  /* ============= MOBILE ============= */
+  @media (max-width: 720px) {
+    .ss-grid { grid-template-columns: 1fr; }
+    .ss-portrait-col { order: -1; }
+    .ss-banner { justify-content: center; }
+    .vote-row { grid-template-columns: 1fr; }
+    .chest-meta { grid-template-columns: repeat(2, 1fr); }
+    .ch-bumper { padding: 0.85rem 0.2rem 0.65rem; font-size: 0.6rem; border-radius: 18px 18px 4px 4px; }
+    .ch-bumper-icon { font-size: 1.05rem; }
+    .ch-bumper-label { font-size: 0.55rem; letter-spacing: 0.02em; }
+    .ch-scenario-text { font-size: 0.95rem; }
+  }
+  @media (max-width: 480px) {
+    .mech-grid { grid-template-columns: repeat(2, 1fr); }
+    .options-grid { grid-template-columns: 1fr; }
+    .nav-pads { grid-template-columns: repeat(2, 1fr); }
+    .ch-bumpers { grid-template-columns: repeat(5, 1fr); }
+    .ch-bumper-label { font-size: 0.5rem; letter-spacing: 0.01em; }
+    .ss-inv-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<!-- ============= MARQUEE ============= -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>🎰 DOPAMINE MAXXING</span><span class="dot">●</span>
+    <span>RPE: +47</span><span class="dot">●</span>
+    <span>VARIABLE RATIO: ON</span><span class="dot">●</span>
+    <span>RECEPTORS: DOWNREGULATED</span><span class="dot">●</span>
+    <span>ADO PEAK: ACTIVE</span><span class="dot">●</span>
+    <span>WANT &gt; LIKE</span><span class="dot">●</span>
+    <span>STREAK: 247 DAYS</span><span class="dot">●</span>
+    <span>THE LOOP SURVIVES THE JOY</span><span class="dot">●</span>
+    <span>FIVE MECHANISMS · ONE REWARD CIRCUIT</span><span class="dot">●</span>
+    <span>FOR THE GOBLINS</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <h1 class="title">DOPAMINE<br>MAXXING</h1>
+  <div class="deck">the loop that survives the joy <span class="blink">▮</span></div>
+
+  <div class="stat-sheet-wrap">
+    <div class="stat-sheet">
+
+      <div class="ss-banner">
+        <div class="ss-chip gold">CLASS: DOPAMINE GOBLIN<small>level 99 · maxxed</small></div>
+        <div class="ss-chip">BUFF: HUBERMAN GAINS<small>cold plunge · no fap · sun</small></div>
+        <div class="ss-chip cyan">PASSIVE: VARIABLE RATIO<small>the slot machine · skinner 1957</small></div>
+        <div class="ss-chip red">DEBUFF: RECEPTOR DOWNREG<small>volkow 2009</small></div>
+      </div>
+
+      <div class="ss-grid">
+
+        <div class="ss-stats-col">
+          <div class="ss-stat">
+            <div class="ss-stat-head"><span class="ss-stat-name">RPE / PREDICTION ERROR</span><span class="ss-stat-val">99</span></div>
+            <div class="ss-bar-track"><div class="ss-bar-fill" style="width:99%"></div><div class="ss-bar-undertick" style="left:38%"></div></div>
+            <div class="ss-stat-foot"><span class="ss-foot-l">MAXXED</span><span class="ss-foot-r">measured: 38%</span></div>
+          </div>
+          <div class="ss-stat">
+            <div class="ss-stat-head"><span class="ss-stat-name">VR / VARIABLE RATIO</span><span class="ss-stat-val">99</span></div>
+            <div class="ss-bar-track"><div class="ss-bar-fill" style="width:99%"></div><div class="ss-bar-undertick" style="left:52%"></div></div>
+            <div class="ss-stat-foot"><span class="ss-foot-l">MAXXED</span><span class="ss-foot-r">phone is winning</span></div>
+          </div>
+          <div class="ss-stat">
+            <div class="ss-stat-head"><span class="ss-stat-name">RECEPTORS / D2 DENSITY</span><span class="ss-stat-val">↓ DOWN</span></div>
+            <div class="ss-bar-track"><div class="ss-bar-fill" style="width:31%; background:linear-gradient(90deg, var(--red), var(--pink));"></div></div>
+            <div class="ss-stat-foot"><span class="ss-foot-l">MAXXED THE WRONG WAY</span><span class="ss-foot-r">−47% baseline</span></div>
+          </div>
+          <div class="ss-stat">
+            <div class="ss-stat-head"><span class="ss-stat-name">ADO PEAK / RIGHT NOW</span><span class="ss-stat-val">99</span></div>
+            <div class="ss-bar-track"><div class="ss-bar-fill" style="width:99%"></div></div>
+            <div class="ss-stat-foot"><span class="ss-foot-l">PEAK SENSITIVITY · GALVÁN 2006</span><span class="ss-foot-r">closes age ~25</span></div>
+          </div>
+          <div class="ss-stat">
+            <div class="ss-stat-head"><span class="ss-stat-name">WANT vs. LIKE</span><span class="ss-stat-val">SPLIT</span></div>
+            <div class="ss-bar-track">
+              <div class="ss-bar-fill" style="width:88%; background:linear-gradient(90deg, var(--gold), var(--pink));"></div>
+              <div class="ss-bar-undertick" style="left:34%"></div>
+            </div>
+            <div class="ss-stat-foot"><span class="ss-foot-l">WANT: 88</span><span class="ss-foot-r">LIKE: 34 · berridge</span></div>
+          </div>
+        </div>
+
+        <div class="ss-portrait-col">
+          <div class="ss-portrait" role="img" aria-label="Dopamine Goblin portrait">🤤</div>
+          <div class="ss-class">DOPAMINE<br>GOBLIN<small>maxxer · scroller · streak merchant</small></div>
+          <div class="ss-aura">+9999 DA/s<small>(measured: −47% baseline)</small></div>
+        </div>
+
+        <div class="ss-inventory-col">
+          <div class="ss-inv-head">INVENTORY</div>
+          <div class="ss-inv-grid">
+            <div class="ss-inv-slot"><span class="ss-inv-tag">+12</span><span class="ss-inv-icon">📱</span><span class="ss-inv-label">PHONE</span></div>
+            <div class="ss-inv-slot"><span class="ss-inv-tag">+8</span><span class="ss-inv-icon">👻</span><span class="ss-inv-label">SNAP</span></div>
+            <div class="ss-inv-slot"><span class="ss-inv-tag">+15</span><span class="ss-inv-icon">⚡</span><span class="ss-inv-label">NRG</span></div>
+            <div class="ss-inv-slot"><span class="ss-inv-tag">+4</span><span class="ss-inv-icon">💡</span><span class="ss-inv-label">RING LIGHT</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ss-warn">⚠ THE UI IS LYING TO YOU · THAT IS THE POINT</div>
+
+      <div class="ss-float" style="top: 12%; left: 4%;">+47 XP</div>
+      <div class="ss-float" style="top: 8%; right: 6%; animation-delay: 0.6s;">JACKPOT!</div>
+      <div class="ss-float" style="bottom: 14%; left: 6%; animation-delay: 1.2s;">+200 DA</div>
+      <div class="ss-float" style="bottom: 12%; right: 8%; animation-delay: 1.8s;">🪙 ×99</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CONTAINER + NAV ============= -->
+<div class="container">
+
+  <div class="section-header">
+    <h2>SOUND BOARD</h2>
+    <div class="meta">6 PAGES · <kbd>1</kbd>–<kbd>6</kbd> JUMPS · <span id="now-page">WELCOME</span></div>
+  </div>
+
+  <div class="nav-pads">
+    <button class="nav-pad active" data-page="0" onclick="showPage(0, this)">
+      <span class="pad-num">CUE 01</span>WELCOME
+    </button>
+    <button class="nav-pad" data-page="1" onclick="showPage(1, this)">
+      <span class="pad-num">CUE 02</span>THE SCIENCE
+    </button>
+    <button class="nav-pad" data-page="2" onclick="showPage(2, this)">
+      <span class="pad-num">CUE 03</span>MYTH BUST
+    </button>
+    <button class="nav-pad" data-page="3" onclick="showPage(3, this)">
+      <span class="pad-num">CUE 04</span>CHEST OPEN
+    </button>
+    <button class="nav-pad" data-page="4" onclick="showPage(4, this)">
+      <span class="pad-num">CUE 05</span>DISCUSSION
+    </button>
+    <button class="nav-pad" data-page="5" onclick="showPage(5, this)">
+      <span class="pad-num">CUE 06</span>CLOSING
+    </button>
+  </div>
+
+  <!-- ============= PAGE 0: WELCOME ============= -->
+  <div class="page active">
+    <h3 class="page-h"><span class="timing-tag">8 to 10 MIN</span>About today</h3>
+    <p class="body">
+      Today covers five mechanisms in the dopamine loop: <strong>reward prediction error</strong>, <strong>variable ratio reinforcement</strong>, <strong>receptor downregulation</strong>, the <strong>adolescent dopamine peak</strong>, and the <strong>wanting / liking dissociation</strong>. Each one is a real circuit with a real lab behind it. None of them are what you think dopamine is.
+    </p>
+    <p class="body">
+      The phones, the games, the streaks, the crushes — they all hit the same circuit. That circuit was tuned for finding berries and remembering which uncle had the spear. It is currently being pointed at you by an industry of engineers who know more about it than you do. The point of today is to know what they know.
+    </p>
+    <p class="body">
+      Then we run a myth-bust. Most of what gets said about dopamine on YouTube and in wellness reels is wrong. Some of it is upside down. The rule: commit to <strong>myth or fact</strong> before the reveal, because prediction is the mechanism — and that is itself one of the five things on today's list.
+    </p>
+
+    <div class="callout warm">
+      <div class="callout-label">CONFIDENTIALITY</div>
+      <p>What is shared here stays here. Names, stories, details, all protected. The only exception is safety.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">PASS</div>
+      <p><strong>You can pass at any point.</strong> No explanation needed. If something does not fit right now, say "pass" and we move on.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3 class="page-h"><span class="timing-tag">10 to 12 MIN</span>Bridge questions</h3>
+    <p class="body">Share your name, then go through these in order. You do not have to give details. Just notice what comes up.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-q">What is the last thing you opened your phone to check, where you knew before you looked that probably nothing was there?</div>
+          <div class="step-hint">No theme yet. Just notice the gap between knowing and checking. That gap is mechanism 1.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-q">What is your hottest take on dopamine? The TikTok one. The Huberman one. The "dopamine detox" one. Everything is fair game.</div>
+          <div class="step-hint">Whatever you bring, we will either confirm with a citation or demolish with one in the next hour. Hot takes are the game.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-q">Name one thing you wanted hard for months — and then when you got it, the joy was smaller than the wanting predicted.</div>
+          <div class="step-hint">There is a name for that gap. Berridge mapped it. It shows up in mechanism 5.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="ghost">&#8592; BACK</button>
+      <button onclick="showPage(1)">THE SCIENCE &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 1: THE SCIENCE ============= -->
+  <div class="page">
+    <h3 class="page-h"><span class="timing-tag">18 to 22 MIN</span>Smash a pad to open the mechanism</h3>
+    <p class="body">
+      Each pad is a separate piece of the same loop. Before you open one, predict what is going on inside it. Prediction is the thing that makes the reveal land. That is itself mechanism 1.
+    </p>
+
+    <div class="mech-grid" id="mech-grid">
+      <button class="mech-pad" data-mech="0" onclick="toggleMech(0)">
+        <span class="mech-key">1</span>
+        <span class="mech-index">MECH 01</span>
+        <span class="mech-title">REWARD PREDICTION ERROR</span>
+        <span class="mech-status">SURPRISE-DRIVEN</span>
+      </button>
+      <button class="mech-pad" data-mech="1" onclick="toggleMech(1)">
+        <span class="mech-key">2</span>
+        <span class="mech-index">MECH 02</span>
+        <span class="mech-title">VARIABLE RATIO</span>
+        <span class="mech-status">JACKPOT MODE</span>
+      </button>
+      <button class="mech-pad" data-mech="2" onclick="toggleMech(2)">
+        <span class="mech-key">3</span>
+        <span class="mech-index">MECH 03</span>
+        <span class="mech-title">RECEPTOR DOWNREGULATION</span>
+        <span class="mech-status">DOWN BAD</span>
+      </button>
+      <button class="mech-pad" data-mech="3" onclick="toggleMech(3)">
+        <span class="mech-key">4</span>
+        <span class="mech-index">MECH 04</span>
+        <span class="mech-title">ADOLESCENT PEAK</span>
+        <span class="mech-status">PEAK SENSITIVITY</span>
+      </button>
+      <button class="mech-pad" data-mech="4" onclick="toggleMech(4)">
+        <span class="mech-key">5</span>
+        <span class="mech-index">MECH 05</span>
+        <span class="mech-title">WANT vs. LIKE</span>
+        <span class="mech-status">SPLIT CIRCUIT</span>
+      </button>
+    </div>
+
+    <div id="mech-detail-host"></div>
+
+    <div class="callout warm">
+      <div class="callout-label">ONE MORE THING</div>
+      <p>These five do not run in parallel. They are one circuit. Prediction error trains the loop. Variable ratio is what keeps it pulling. Downregulation is what the loop costs you. The adolescent peak is the volume knob the rest of your life will not have. And want / like is the gap that lets the loop survive the joy. Every "I just want to check" you have ever felt is all five firing at once.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(0)">&#8592; WELCOME</button>
+      <button onclick="showPage(2)">MYTH BUST &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 2: MYTH BUST ============= -->
+  <div class="page">
+    <h3 class="page-h"><span class="timing-tag">15 to 18 MIN</span>Commit before the reveal</h3>
+    <p class="body">
+      Read each one. Commit to <strong>myth</strong> or <strong>fact</strong> before you click. The rule: pick a side, even if you are not sure. Prediction is the mechanism. Most people miss at least two of these.
+    </p>
+
+    <div class="game-meta">
+      <div class="game-counter"><span id="game-n">1</span> of 8</div>
+      <div class="game-bar-wrap"><div class="game-bar-fill" id="game-bar"></div></div>
+      <div class="game-score-display"><span id="game-right">0</span> right</div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-setup" id="scenario-setup"></div>
+      <div class="scenario-text" id="scenario-text"></div>
+      <div class="vote-row">
+        <button class="vote-btn" id="btn-myth" onclick="vote('myth')">MYTH</button>
+        <button class="vote-btn" id="btn-fact" onclick="vote('fact')">FACT</button>
+      </div>
+      <div class="reveal-panel" id="reveal-panel">
+        <div class="reveal-verdict" id="reveal-verdict"></div>
+        <div class="reveal-why" id="reveal-why"></div>
+        <div class="reveal-citation" id="reveal-citation"></div>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="game-next-btn" id="game-next" onclick="nextScenario()" style="display:none">NEXT &#8594;</button>
+      <button class="game-next-btn" id="game-reset" onclick="resetGame()" style="display:none">PLAY AGAIN</button>
+    </div>
+
+    <div id="game-end" style="display:none">
+      <div class="callout warm">
+        <div class="callout-label">FINAL SCORE</div>
+        <p><strong id="final-score"></strong></p>
+      </div>
+      <p class="body">The ones most people miss: dopamine is not the pleasure chemical (that's wanting, not liking), and "dopamine detox" is not a thing receptors do in 48 hours. If those tripped you up, that is the whole point. The pop-psych version of dopamine is upside down.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(1)">&#8592; THE SCIENCE</button>
+      <button onclick="showPage(3)">CHEST OPEN &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 3: CHEST OPEN ============= -->
+  <div class="page">
+    <h3 class="page-h"><span class="timing-tag">12 to 15 MIN</span>Open the chest. Pick the mechanism.</h3>
+    <p class="body">
+      Each chest drops a scene from your week. The loot is random — sometimes a jackpot, sometimes nothing, sometimes a rare. That is the lesson. Then read the scene and pick the mechanism doing the most work. Quick reads, no overthinking. Multiplier climbs while you are hot. Streak resets on a miss. Every scene fires more than one mechanism, so the call is which one fires <strong>first and hardest</strong>.
+    </p>
+
+    <div class="chest-meta">
+      <div class="ch-stat"><div class="ch-stat-label">CHEST</div><div class="ch-stat-val"><span id="ch-n">1</span> / 10</div></div>
+      <div class="ch-stat"><div class="ch-stat-label">MULTI</div><div class="ch-stat-val ch-multi-val">×<span id="ch-multi">1</span></div></div>
+      <div class="ch-stat"><div class="ch-stat-label">STREAK</div><div class="ch-stat-val ch-streak-val"><span id="ch-streak">0</span></div></div>
+      <div class="ch-stat"><div class="ch-stat-label">SCORE</div><div class="ch-stat-val ch-score-val"><span id="ch-score">0</span></div></div>
+    </div>
+
+    <div class="chest-stage">
+      <div class="ch-flash" id="ch-flash"></div>
+
+      <div class="ch-loot-area">
+        <div class="ch-chest" id="ch-chest">🎁</div>
+        <div class="ch-loot-display" id="ch-loot" style="display:none"></div>
+      </div>
+
+      <div style="text-align:center">
+        <button class="ch-open-btn" id="ch-open-btn" onclick="openChest()">OPEN CHEST</button>
+      </div>
+
+      <div class="ch-scenario" id="ch-scenario">
+        <div class="ch-scenario-label">PICK THE MECHANISM</div>
+        <div class="ch-scenario-text" id="ch-scenario-text"></div>
+      </div>
+
+      <div class="ch-bumpers" id="ch-bumpers" style="display:none">
+        <button class="ch-bumper" data-mech="rpe" onclick="hitBumper('rpe')">
+          <span class="ch-bumper-icon">🎯</span>
+          <span class="ch-bumper-label">RPE</span>
+        </button>
+        <button class="ch-bumper" data-mech="vr" onclick="hitBumper('vr')">
+          <span class="ch-bumper-icon">🎰</span>
+          <span class="ch-bumper-label">VR</span>
+        </button>
+        <button class="ch-bumper" data-mech="downreg" onclick="hitBumper('downreg')">
+          <span class="ch-bumper-icon">📉</span>
+          <span class="ch-bumper-label">DOWNREG</span>
+        </button>
+        <button class="ch-bumper" data-mech="peak" onclick="hitBumper('peak')">
+          <span class="ch-bumper-icon">🚀</span>
+          <span class="ch-bumper-label">PEAK</span>
+        </button>
+        <button class="ch-bumper" data-mech="wantlike" onclick="hitBumper('wantlike')">
+          <span class="ch-bumper-icon">💔</span>
+          <span class="ch-bumper-label">WANT≠LIKE</span>
+        </button>
+      </div>
+
+      <div class="ch-reveal" id="ch-reveal"></div>
+    </div>
+
+    <div class="ch-controls">
+      <button class="game-next-btn" id="ch-next" onclick="nextChest()" style="display:none">NEXT CHEST &#8594;</button>
+      <button class="game-next-btn" id="ch-reset" onclick="resetChest()" style="display:none">OPEN MORE</button>
+    </div>
+
+    <div id="ch-end" style="display:none">
+      <div class="callout warm">
+        <div class="callout-label">FINAL SCORE</div>
+        <p><strong id="ch-final"></strong></p>
+      </div>
+      <p class="body">
+        Notice what just happened. You opened ten chests. Some gave you jackpots, some gave you nothing. You kept clicking anyway. That is <em>variable ratio</em> on you, in real time. Now imagine that loop with sixteen waking hours of your phone, instead of ten of mine. The engineers know what they are doing. So do you, now.
+      </p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(2)">&#8592; MYTH BUST</button>
+      <button onclick="showPage(4)">DISCUSSION &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 4: DISCUSSION ============= -->
+  <div class="page">
+    <h3 class="page-h"><span class="timing-tag">10 to 12 MIN</span>Open it up</h3>
+    <p class="body">
+      Take these wherever the room goes. You do not have to answer every one.
+    </p>
+
+    <div class="questions">
+      <div class="question">
+        <div class="question-label">THE GAP</div>
+        <div class="question-text">Name one thing you wanted hard for months. When you finally got it, was the joy as big as the wanting? If not, what does that gap tell you about which circuit was driving the wanting?</div>
+        <div class="question-note">Berridge: wanting and liking are different neural systems. The gap is the lesson.</div>
+      </div>
+      <div class="question">
+        <div class="question-label">THE PULL</div>
+        <div class="question-text">What in your life works on variable ratio? Phone notifications, crushes texting back, loot boxes, slot pulls, "maybe today" content. Which one has the strongest grip, and what does the schedule of when it pays off actually look like?</div>
+      </div>
+      <div class="question">
+        <div class="question-label">THE BAR MOVING</div>
+        <div class="question-text">What used to feel like enough that does not anymore? A song, a snack, a video game, a person's attention. Receptor downregulation is the mechanism. The thing did not get worse. Your baseline moved.</div>
+        <div class="question-note">This one tends to land hard. Let it.</div>
+      </div>
+      <div class="question">
+        <div class="question-label">THE PEAK</div>
+        <div class="question-text">Your reward system is louder right now than it will ever be again. Galván's data: dopamine reactivity peaks in adolescence, closes around 25. What is that volume good for, and what is it bad for? What would you do differently if you actually believed it was temporary?</div>
+      </div>
+      <div class="question">
+        <div class="question-label">THE LOOP SURVIVES THE JOY</div>
+        <div class="question-text">If you can crave something you do not even enjoy anymore, what does that say about whether craving is a reason to act? Where is the loop running you, and where are you running it?</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>If someone brings up something real, sit with it. These circuits explain things that have felt personal and confusing for years. That lands differently than abstract discussion.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(3)">&#8592; CHEST OPEN</button>
+      <button onclick="showPage(5)">CLOSING &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 5: CLOSING ============= -->
+  <div class="page">
+    <h3 class="page-h"><span class="timing-tag">5 MIN</span>Pick one experiment</h3>
+    <p class="body">
+      One experiment between now and next session. Not all of them. Pick the one that hooked your attention most, and commit to noticing specifically.
+    </p>
+
+    <div class="options-grid">
+      <div class="option" onclick="selectOption(this)">
+        <div class="option-label">NAME THE PULL</div>
+        <div class="option-desc">Once a day, when you open your phone and notice the urge with nothing specific behind it, say out loud: "variable ratio." Naming the mechanism while it is happening is the first move toward not running on it.</div>
+      </div>
+      <div class="option" onclick="selectOption(this)">
+        <div class="option-label">PREDICT BEFORE YOU LOOK</div>
+        <div class="option-desc">Before opening a notification or refreshing a feed, predict what will be there. Watch how often you are wrong. The prediction error is the hit. If the prediction is right, the dopamine flattens. Boredom by accuracy.</div>
+      </div>
+      <div class="option" onclick="selectOption(this)">
+        <div class="option-label">WANT vs. LIKE LOG</div>
+        <div class="option-desc">For three days, after any "I just want to check" moment, ask one question afterward: did I actually like that, or did I just want it? Notice the gap. The point is not to stop. The point is to see.</div>
+      </div>
+      <div class="option" onclick="selectOption(this)">
+        <div class="option-label">RAISE THE BASELINE</div>
+        <div class="option-desc">Pick one slow thing that used to be enough — a walk without earbuds, a meal without a screen, a conversation without checking. Do it once this week. Receptors recover by absence, not by replacement.</div>
+      </div>
+      <div class="option" onclick="selectOption(this)">
+        <div class="option-label">USE THE PEAK</div>
+        <div class="option-desc">Your reward system is at peak volume right now. Point it at one thing this week you actually want to learn — a riff, a move, a skill, a section of a book. The same circuit that hands the phone the loop will hand a real skill the same loop, if you aim it.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <h3 class="page-h">One sentence checkout</h3>
+    <p class="body">
+      Before you go, one takeaway and one specific plan. Specific means naming <strong>when, where, and what will be different</strong>. "I will use my phone less" is not a plan. "Friday on the bus home I am going to predict what's in the group chat before I open it" is a plan.
+    </p>
+
+    <div class="callout warm">
+      <div class="callout-label">FACILITATOR NOTE</div>
+      <p>Push for specificity. Vague plans do not reinforce. If a teen says "I will be more aware of my dopamine," reflect the vagueness and ask for a when, where, and what. That refusal to accept the first version is itself a form of respect.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(4)">&#8592; DISCUSSION</button>
+      <button onclick="showPage(0)">START OVER</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Crisis resources</strong><br>
+  988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong> &middot;
+  Crisis Text Line: text <strong>HOME</strong> to 741741
+</footer>
+
+<script>
+  // ============= MECHANISMS =============
+  const mechanisms = [
+    {
+      title: "Reward Prediction Error",
+      head: "Dopamine does not reward what you got. It rewards what you did not see coming. Wolfram Schultz's monkeys, 1997, primate VTA single-unit recording.",
+      paragraphs: [
+        "Wolfram Schultz recorded from <strong>VTA dopamine neurons</strong> in monkeys while delivering juice rewards. Early in training, the neurons fired when the juice arrived. After the monkeys learned that a light predicted the juice, the neurons fired at the <em>light</em>, not the juice. And when the light came on and no juice followed, the firing rate <em>dipped below baseline</em>. Three distinct signals: positive prediction error, expectation transfer, negative prediction error.",
+        "This rewrote the textbook. Dopamine is not the pleasure signal. It is the <strong>teaching signal</strong>. It tells the brain: <em>the world is better than expected — repeat what you just did</em>, or <em>the world is worse than expected — update.</em> Pleasure is downstream. The hit is the surprise.",
+        "Why this is a trap. If a reward arrives exactly when you predicted it, dopamine does almost nothing. Predictable rewards stop firing the teaching signal. This is why your tenth scroll feels less than your first, why a relationship that becomes reliable feels less than the first month, and why surprise is the engine of every product designed to keep you. Engineers know Schultz. They build for the prediction error."
+      ],
+      aside: "If you can predict it perfectly, the dopamine flattens. Boredom is what regulation feels like from the inside.",
+      citation: "Schultz, W., Dayan, P., & Montague, P.R. (1997). A neural substrate of prediction and reward. Science, 275(5306), 1593-1599.",
+      caveat: null
+    },
+    {
+      title: "Variable Ratio Reinforcement",
+      head: "B.F. Skinner, 1957. The reinforcement schedule that is the hardest to extinguish. Slot machines, notifications, Snapchat streaks, and \"maybe today\" all run it.",
+      paragraphs: [
+        "B.F. Skinner mapped four reinforcement schedules in operant conditioning. Three are reasonable. The fourth, <strong>variable ratio</strong>, is the trap. Reward is delivered after an unpredictable number of responses — sometimes the 3rd, sometimes the 17th, sometimes the 200th. The pigeon, the rat, the human keep pressing. Variable ratio produces the highest response rate and the most resistance to extinction of any schedule.",
+        "Natasha Schüll spent fifteen years inside Las Vegas casinos. Her book <em>Addiction by Design</em> documents how slot machines are engineered to maximize variable-ratio pull. The point is not the win. The point is the <strong>machine zone</strong>: the gambler's attention narrows until time, money, and the body itself recede. Slot players she interviewed described it as not wanting to win, just wanting to keep playing.",
+        "Now look at your phone. Each refresh, each notification, each pull-to-refresh is a variable-ratio operation. Most pulls are nothing. Some pulls are gold. The engineers who design these surfaces know the literature. Tristan Harris, who worked at Google, calls it <em>persuasive design</em>. You are not weak. You are running the most-studied behavior schedule in psychology against an opponent that has read all the papers."
+      ],
+      aside: "The fix is not willpower. Willpower fails because variable ratio bypasses it. The fix is removing the schedule.",
+      citation: "Skinner, B.F. (1957). Schedules of Reinforcement. Appleton-Century-Crofts. · Schüll, N.D. (2012). Addiction by Design: Machine Gambling in Las Vegas. Princeton.",
+      caveat: null
+    },
+    {
+      title: "Receptor Downregulation",
+      head: "D2 receptors physically decrease in number with sustained dopamine flooding. Nora Volkow's PET imaging work, 30+ years. The bar moves up; the same hit stops working.",
+      paragraphs: [
+        "Nora Volkow at NIDA spent decades imaging human brains with <strong>PET scans</strong>, tracking <strong>D2 dopamine receptor density</strong> in the striatum. Across cocaine users, methamphetamine users, alcoholics, and people with severe obesity, the finding repeats: chronic high-dopamine stimulation correlates with <em>reduced</em> D2 receptor availability. The receptors physically downregulate.",
+        "This is the mechanism behind tolerance. The first hit lands on a full receptor count. The hundredth hit lands on fewer. To get the same subjective effect, you need more. Anna Lembke at Stanford calls this the <em>pleasure-pain balance</em>: the brain compensates for repeated pleasure by tilting the baseline toward pain. The high gets shorter. The crash gets longer. The thing that used to be enough is not enough anymore.",
+        "Why \"dopamine detox\" is mostly nonsense as marketed. Receptor recovery is a real process, but it happens on a timescale of <em>weeks to months</em>, not 24 hours. What 24-hour fasts do is reset attention, which is real and worth doing. What they do not do is regenerate D2 receptor density. Be skeptical of any wellness influencer who says otherwise."
+      ],
+      aside: "If last summer's joy does not work anymore, the world did not get worse. Your baseline moved. The world is still there.",
+      citation: "Volkow, N.D., Wang, G.J., Fowler, J.S., & Telang, F. (2009). Imaging dopamine's role in drug abuse and addiction. Neuropharmacology, 56 Suppl 1, 3-8. · Lembke, A. (2021). Dopamine Nation. Dutton.",
+      caveat: "Caveat: D2 downregulation in heavy stimulant use is rock-solid. Whether routine phone use produces comparable D2 changes is still being studied — the behavioral pattern is clearly addiction-shaped, the imaging data on healthy heavy phone users is less mature."
+    },
+    {
+      title: "Adolescent Dopamine Peak",
+      head: "Adriana Galván and BJ Casey's fMRI work: nucleus accumbens reactivity to reward peaks in adolescence, higher than in either children or adults. The volume knob is turned up right now and it will not be again.",
+      paragraphs: [
+        "Adriana Galván (UCLA) and BJ Casey (Cornell) ran fMRI studies comparing children, adolescents, and adults on reward-anticipation tasks. The finding: <strong>nucleus accumbens activation</strong> in response to monetary reward is <em>higher in adolescents</em> than in either younger children or adults. The reward circuit is louder at this age than it will ever be again.",
+        "The prefrontal cortex, the brake on impulsive action, is still maturing. White matter myelination in the PFC continues until roughly age 25 (Lebel & Beaulieu). This is what Steinberg calls the <em>imbalance model</em>: an accelerator that is fully online meeting a brake that is still being installed. Not a defect. A developmental window.",
+        "What it is good for: forming identity, taking risks that adults will not, learning languages and skills faster than at any later age, falling in love. What it is bad for: dopaminergic exploitation. The same window that lets you learn a new sport in weeks is the window engineers exploit when they design loops for you. The peak is real. It closes. The skills you build during it stick."
+      ],
+      aside: "The volume is turned up right now. Point it at what you want to keep. The receipts you build here stay.",
+      citation: "Galván, A., Hare, T.A., Parra, C.E., Penn, J., Voss, H., Glover, G., & Casey, B.J. (2006). Earlier development of the accumbens relative to orbitofrontal cortex might underlie risk-taking behavior in adolescents. Journal of Neuroscience, 26(25), 6885-6892. · Steinberg, L. (2014). Age of Opportunity. Houghton Mifflin Harcourt.",
+      caveat: null
+    },
+    {
+      title: "Wanting vs. Liking",
+      head: "Kent Berridge's lab at Michigan: wanting (incentive salience) and liking (hedonic impact) are two different neural systems. You can crave what you do not enjoy. The loop survives the joy.",
+      paragraphs: [
+        "Kent Berridge spent thirty years showing that <strong>wanting</strong> and <strong>liking</strong> are <em>dissociable</em> in the brain. Wanting is dopaminergic, mediated by mesolimbic circuitry — the same VTA-to-nucleus-accumbens pathway Schultz mapped. Liking is opioidergic and endocannabinoid, mediated by smaller \"hedonic hotspots\" in the nucleus accumbens shell and ventral pallidum.",
+        "The experimental proof: rats with dopamine systems lesioned still show normal pleasure facial expressions to sucrose (liking intact) but stop seeking food (wanting destroyed). Conversely, electrically stimulating the dopamine system increases food-seeking without increasing the pleasure of eating. Two systems. Same brain. Independently movable.",
+        "What this means for you. You can be locked in to wanting a thing you no longer enjoy. The scroll that has stopped feeling good still pulls. The relationship you have stopped liking still grips. Addiction is wanting that survives the loss of liking. This is not a personal failing — it is the architecture of the circuit. The loop survives the joy. Knowing the gap exists is the first move toward asking, every time you feel the pull, <em>which system is this</em>."
+      ],
+      aside: "If you can want what you do not like, then craving is not enough information to act on. The gap is the lever.",
+      citation: "Berridge, K.C. & Robinson, T.E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670-679. · Berridge, K.C. (2007). The debate over dopamine's role in reward: the case for incentive salience. Psychopharmacology, 191, 391-431.",
+      caveat: null
+    }
+  ];
+
+  let openMech = null;
+
+  function toggleMech(i) {
+    const pads = document.querySelectorAll('.mech-pad');
+    const host = document.getElementById('mech-detail-host');
+
+    if (openMech === i) {
+      pads[i].classList.remove('open');
+      host.innerHTML = '';
+      openMech = null;
+      return;
+    }
+
+    pads.forEach(p => p.classList.remove('open'));
+    pads[i].classList.add('open');
+    openMech = i;
+
+    const m = mechanisms[i];
+    const paragraphs = m.paragraphs.map(p => '<p>' + p + '</p>').join('');
+    const aside = m.aside ? '<div class="aside">' + m.aside + '</div>' : '';
+    const caveat = m.caveat ? '<div class="caveat">' + m.caveat + '</div>' : '';
+
+    host.innerHTML = `
+      <div class="mech-detail show">
+        <h4>${m.title.toUpperCase()}</h4>
+        <p><strong>${m.head}</strong></p>
+        ${paragraphs}
+        ${aside}
+        ${caveat}
+        <div class="citation">${m.citation}</div>
+      </div>
+    `;
+    host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ============= MYTH BUST GAME =============
+  const scenarios = [
+    {
+      setup: "THE PLEASURE CHEMICAL",
+      text: "Dopamine is the brain's pleasure chemical.",
+      answer: "myth",
+      verdictText: "MYTH",
+      why: "Dopamine drives wanting, not liking. Berridge's lab showed they are different neural systems. Pleasure is mostly opioid and endocannabinoid, in small hedonic hotspots. The dopamine signal is a teaching signal about prediction, not a pleasure readout. The pop-psych version is upside down.",
+      citation: "Berridge, K.C. & Robinson, T.E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670-679."
+    },
+    {
+      setup: "PREDICTION ERROR",
+      text: "Dopamine fires the most when a reward arrives exactly when you predicted it.",
+      answer: "myth",
+      verdictText: "MYTH",
+      why: "Opposite. Schultz's monkey recordings (1997) showed dopamine fires for the prediction error — the gap between what was expected and what arrived. Perfectly predicted rewards barely move the signal. Unexpected rewards spike it. Missed expected rewards dip it below baseline. Surprise is the engine.",
+      citation: "Schultz, W., Dayan, P., & Montague, P.R. (1997). A neural substrate of prediction and reward. Science, 275(5306), 1593-1599."
+    },
+    {
+      setup: "VARIABLE RATIO",
+      text: "Slot machines, Snapchat streaks, and notification refreshes all run on the same reinforcement schedule.",
+      answer: "fact",
+      verdictText: "FACT",
+      why: "All three are variable-ratio schedules: reward arrives after an unpredictable number of attempts. Skinner (1957) showed variable ratio produces the highest response rate and the most resistance to extinction of any schedule. Schüll's casino fieldwork shows the same engineering principle in slot design that Harris and others identified later in mobile UX.",
+      citation: "Skinner, B.F. (1957). Schedules of Reinforcement. Appleton-Century-Crofts. · Schüll, N.D. (2012). Addiction by Design. Princeton."
+    },
+    {
+      setup: "DOPAMINE DETOX",
+      text: "A 24-hour dopamine fast resets your receptors.",
+      answer: "myth",
+      verdictText: "MYTH",
+      why: "D2 receptor density does not regenerate on a 24-hour timescale. Volkow's PET work shows D2 changes take weeks to months to reverse in chronic stimulant users. What a 24-hour fast actually does is reset attention and break a behavioral loop — both real and useful. But the receptor story marketed by influencers is not what the data shows.",
+      citation: "Volkow, N.D., Wang, G.J., Fowler, J.S., & Telang, F. (2009). Imaging dopamine's role in drug abuse and addiction. Neuropharmacology, 56 Suppl 1, 3-8."
+    },
+    {
+      setup: "ADOLESCENT REWARD",
+      text: "Teenagers' brains respond to rewards more strongly than adult brains do.",
+      answer: "fact",
+      verdictText: "FACT",
+      why: "Galván and Casey's fMRI work consistently shows nucleus accumbens activation to monetary reward is higher in adolescents than in children or adults. The reward circuit is louder at this age. Combined with a still-maturing prefrontal cortex (white matter myelination continues to ~25), this is Steinberg's imbalance model. The volume knob is turned up right now.",
+      citation: "Galván, A. et al. (2006). Earlier development of the accumbens relative to orbitofrontal cortex might underlie risk-taking behavior in adolescents. Journal of Neuroscience, 26(25), 6885-6892."
+    },
+    {
+      setup: "TOLERANCE",
+      text: "If the same activity stops feeling as good as it used to, the activity got worse.",
+      answer: "myth",
+      verdictText: "MYTH",
+      why: "More likely your baseline moved. Receptor downregulation and Lembke's pleasure-pain balance both describe the same effect: chronic stimulation shifts the baseline so the same hit lands smaller. The song did not get worse. The receptors compensated. This is the bar moving up under your feet, and it is reversible, slowly, with absence.",
+      citation: "Lembke, A. (2021). Dopamine Nation. Dutton. · Volkow, N.D. et al. (2009). Imaging dopamine's role in drug abuse and addiction. Neuropharmacology, 56 Suppl 1, 3-8."
+    },
+    {
+      setup: "WANT vs. LIKE",
+      text: "You can crave something you no longer enjoy.",
+      answer: "fact",
+      verdictText: "FACT",
+      why: "Berridge's central finding. Wanting (dopaminergic, mesolimbic) and liking (opioid, hedonic hotspots) are dissociable. Rats with dopamine systems lesioned still show normal pleasure facial expressions to sucrose but stop seeking it. Stimulating dopamine increases food-seeking without increasing the pleasure of eating. Addiction is wanting that survives the loss of liking.",
+      citation: "Berridge, K.C. (2007). The debate over dopamine's role in reward: the case for incentive salience. Psychopharmacology, 191, 391-431."
+    },
+    {
+      setup: "WILLPOWER",
+      text: "If you just had more willpower, you could resist variable-ratio loops.",
+      answer: "myth",
+      verdictText: "MYTH",
+      why: "Variable ratio is the hardest schedule in psychology to extinguish through willpower because it bypasses deliberate control — the brain treats unpredictable rewards as worth chasing even after long stretches without payoff. Schüll's slot-machine players were not weak. The fix is changing the environment so the schedule cannot run on you, not willing harder against it.",
+      citation: "Schüll, N.D. (2012). Addiction by Design: Machine Gambling in Las Vegas. Princeton."
+    }
+  ];
+
+  let gameIndex = 0;
+  let gameScore = 0;
+  let gameAnswered = false;
+
+  function loadScenario(i) {
+    const s = scenarios[i];
+    gameAnswered = false;
+    document.getElementById('scenario-setup').textContent = s.setup;
+    document.getElementById('scenario-text').textContent = s.text;
+    document.getElementById('reveal-panel').classList.remove('show');
+    document.getElementById('reveal-verdict').textContent = '';
+    document.getElementById('reveal-why').textContent = '';
+    document.getElementById('reveal-citation').textContent = '';
+    const mythBtn = document.getElementById('btn-myth');
+    const factBtn = document.getElementById('btn-fact');
+    mythBtn.disabled = false;
+    factBtn.disabled = false;
+    mythBtn.className = 'vote-btn';
+    factBtn.className = 'vote-btn';
+    document.getElementById('game-next').style.display = 'none';
+    document.getElementById('game-reset').style.display = 'none';
+    document.getElementById('game-end').style.display = 'none';
+    document.getElementById('game-n').textContent = i + 1;
+    document.getElementById('game-bar').style.width = (i / scenarios.length * 100) + '%';
+  }
+
+  function vote(choice) {
+    if (gameAnswered) return;
+    gameAnswered = true;
+    const s = scenarios[gameIndex];
+    const isCorrect = choice === s.answer;
+    if (isCorrect) gameScore++;
+
+    const mythBtn = document.getElementById('btn-myth');
+    const factBtn = document.getElementById('btn-fact');
+    mythBtn.disabled = true;
+    factBtn.disabled = true;
+
+    const btnMap = { myth: mythBtn, fact: factBtn };
+    btnMap[s.answer].classList.add('correct');
+    if (!isCorrect) btnMap[choice].classList.add('wrong');
+
+    const verdictEl = document.getElementById('reveal-verdict');
+    verdictEl.textContent = s.verdictText;
+    verdictEl.className = 'reveal-verdict ' + (s.answer === 'fact' ? 'is-fact' : 'is-myth');
+    document.getElementById('reveal-why').textContent = s.why;
+    document.getElementById('reveal-citation').textContent = s.citation;
+    document.getElementById('reveal-panel').classList.add('show');
+    document.getElementById('game-right').textContent = gameScore;
+
+    if (gameIndex < scenarios.length - 1) {
+      document.getElementById('game-next').style.display = 'inline-block';
+    } else {
+      document.getElementById('game-bar').style.width = '100%';
+      document.getElementById('final-score').textContent = gameScore + ' out of ' + scenarios.length;
+      document.getElementById('game-end').style.display = 'block';
+      document.getElementById('game-reset').style.display = 'inline-block';
+    }
+  }
+
+  function nextScenario() {
+    gameIndex++;
+    loadScenario(gameIndex);
+  }
+
+  function resetGame() {
+    gameIndex = 0;
+    gameScore = 0;
+    document.getElementById('game-right').textContent = 0;
+    loadScenario(0);
+  }
+
+  // ============= CHEST OPEN =============
+  const chests = [
+    {
+      stim: "You open your phone with no notification and no specific reason. You knew probably nothing was there. You opened it anyway.",
+      answer: "vr",
+      why: "Variable ratio. Most pulls are empty. Some pulls are gold. The schedule keeps you pulling even when the prediction is 'nothing.' That is the exact pattern slot machines run."
+    },
+    {
+      stim: "The crush who never texts back finally texts back. Your chest does a thing it has not done in weeks.",
+      answer: "rpe",
+      why: "Reward prediction error. Your model predicted no reply. Reply arrives. The gap between expectation and outcome is the dopamine signal. Same circuit as the slot machine paying off after a dry stretch."
+    },
+    {
+      stim: "You play a game you used to love. It is fine. It does not hit the way it did sophomore year.",
+      answer: "downreg",
+      why: "Receptor downregulation, or at least baseline shift. The game did not get worse. Your reward baseline moved up under chronic stimulation. Same input, smaller signal. Lembke's pleasure-pain balance tilting toward neutral."
+    },
+    {
+      stim: "Your friend at age 32 cannot believe you stayed up until 3am watching a TikTok rabbit hole. You cannot believe she does not get it.",
+      answer: "peak",
+      why: "Adolescent dopamine peak. Galván's fMRI: nucleus accumbens reactivity to reward is louder in adolescents than in adults. The same content lands differently in her brain because her volume knob is lower. Yours is at the highest it will ever be."
+    },
+    {
+      stim: "You are scrolling. You are not enjoying it. You have not enjoyed it for twenty minutes. You keep scrolling.",
+      answer: "wantlike",
+      why: "Wanting without liking. Berridge: incentive salience can survive the loss of hedonic impact. The dopamine system keeps the seeking behavior live even when the opioid pleasure circuit has gone quiet. The loop survives the joy."
+    },
+    {
+      stim: "First snowfall of the year. You feel a kid-feeling you have not felt in months.",
+      answer: "rpe",
+      why: "Prediction error in the positive direction. The first snowfall is unexpected against the recent baseline. Year five it will be predictable and the hit will be smaller. Year one it is novel and the signal is huge. Novelty is RPE in disguise."
+    },
+    {
+      stim: "You finally beat the boss after twelve tries. Half a second of joy. Then immediately: \"what's next.\"",
+      answer: "rpe",
+      why: "Prediction error spike resolves the moment the reward lands, and the brain immediately starts predicting the next one. Dopamine teaches; it does not satisfy. The 'what's next' is the circuit looking for the next teaching signal."
+    },
+    {
+      stim: "You delete an app you cannot stop using. By the next day you have re-downloaded it. You did not even decide; your thumb decided.",
+      answer: "vr",
+      why: "Variable ratio + downregulated alternatives. The schedule is so deeply trained that the seeking behavior fires automatically. Willpower lost to the schedule. The fix is environmental, not motivational — make the schedule un-runnable."
+    },
+    {
+      stim: "You are 16, you just bombed a math test, and your hands are still shaking three hours later. Same test at 30 would have been a Tuesday.",
+      answer: "peak",
+      why: "Adolescent neural reactivity. Same stressor, different brain. The reward and threat circuits are louder right now, and the prefrontal regulation is still being built. This is not weakness. This is Steinberg's imbalance model in real time."
+    },
+    {
+      stim: "You hit the snooze button. Three more pulls before you find the will to get up. You can already feel the regret coming.",
+      answer: "wantlike",
+      why: "Wanting (more sleep, more bed) decoupled from liking (you know it makes the morning worse). The dopaminergic system pulls for the next pull. The prefrontal system, still warming up, cannot yet weigh in. Classic want-without-like loop."
+    }
+  ];
+
+  const mechFull = {
+    rpe: "REWARD PREDICTION ERROR",
+    vr: "VARIABLE RATIO",
+    downreg: "RECEPTOR DOWNREGULATION",
+    peak: "ADOLESCENT PEAK",
+    wantlike: "WANT vs. LIKE"
+  };
+
+  // Loot table for variable-ratio chest reveals.
+  // The lesson is the schedule itself.
+  const lootTable = [
+    { weight: 30, type: 'empty',   text: '· · · empty · · ·' },
+    { weight: 25, type: 'small',   text: '+5 🪙' },
+    { weight: 20, type: 'small',   text: '+12 🪙' },
+    { weight: 12, type: 'medium',  text: '+47 🪙' },
+    { weight: 7,  type: 'rare',    text: '✦ RARE · +120 🪙' },
+    { weight: 4,  type: 'rare',    text: '✦ RARE · D2 CARD' },
+    { weight: 2,  type: 'jackpot', text: '🎰 JACKPOT · +999 🪙' }
+  ];
+
+  function rollLoot() {
+    const total = lootTable.reduce((s, l) => s + l.weight, 0);
+    let r = Math.random() * total;
+    for (const l of lootTable) {
+      r -= l.weight;
+      if (r <= 0) return l;
+    }
+    return lootTable[0];
+  }
+
+  let chIndex = 0;
+  let chScore = 0;
+  let chMulti = 1;
+  let chStreak = 0;
+  let chMaxStreak = 0;
+  let chAnswered = false;
+  let chestOpened = false;
+
+  function loadChest(i) {
+    chAnswered = false;
+    chestOpened = false;
+    document.getElementById('ch-n').textContent = i + 1;
+
+    document.querySelectorAll('.ch-bumper').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('hit', 'miss', 'correct-flash');
+    });
+    document.getElementById('ch-bumpers').style.display = 'none';
+    document.getElementById('ch-scenario').classList.remove('show');
+
+    const reveal = document.getElementById('ch-reveal');
+    reveal.classList.remove('show', 'is-hit', 'is-miss');
+    reveal.innerHTML = '';
+
+    document.getElementById('ch-next').style.display = 'none';
+    document.getElementById('ch-reset').style.display = 'none';
+    document.getElementById('ch-end').style.display = 'none';
+
+    const chest = document.getElementById('ch-chest');
+    chest.classList.remove('opened');
+    chest.textContent = '🎁';
+
+    const loot = document.getElementById('ch-loot');
+    loot.style.display = 'none';
+    loot.className = 'ch-loot-display';
+    loot.textContent = '';
+
+    const openBtn = document.getElementById('ch-open-btn');
+    openBtn.disabled = false;
+    openBtn.textContent = 'OPEN CHEST';
+  }
+
+  function flashTable(color) {
+    const flash = document.getElementById('ch-flash');
+    flash.style.background = color;
+    flash.style.opacity = '0.6';
+    setTimeout(() => { flash.style.opacity = '0'; }, 300);
+  }
+
+  function openChest() {
+    if (chestOpened) return;
+    chestOpened = true;
+
+    const chest = document.getElementById('ch-chest');
+    chest.classList.add('opened');
+    chest.textContent = '📦';
+
+    const loot = rollLoot();
+    const lootEl = document.getElementById('ch-loot');
+    lootEl.textContent = loot.text;
+    lootEl.className = 'ch-loot-display ' + (loot.type === 'empty' ? 'empty' : loot.type === 'rare' || loot.type === 'jackpot' ? loot.type : '');
+    lootEl.style.display = 'block';
+
+    document.getElementById('ch-open-btn').disabled = true;
+
+    // Now reveal the scenario + bumpers for the mechanism call
+    setTimeout(() => {
+      const b = chests[chIndex];
+      document.getElementById('ch-scenario-text').textContent = b.stim;
+      document.getElementById('ch-scenario').classList.add('show');
+      document.getElementById('ch-bumpers').style.display = 'grid';
+    }, 350);
+  }
+
+  function hitBumper(mech) {
+    if (chAnswered) return;
+    if (!chestOpened) return;
+    chAnswered = true;
+    const b = chests[chIndex];
+    const isHit = mech === b.answer;
+
+    document.querySelectorAll('.ch-bumper').forEach(bumper => bumper.disabled = true);
+
+    const clicked = document.querySelector(`.ch-bumper[data-mech="${mech}"]`);
+    const correct = document.querySelector(`.ch-bumper[data-mech="${b.answer}"]`);
+
+    if (isHit) {
+      clicked.classList.add('hit');
+      chStreak++;
+      chMaxStreak = Math.max(chMaxStreak, chStreak);
+      if (chStreak >= 5) chMulti = 3;
+      else if (chStreak >= 3) chMulti = 2;
+      else chMulti = 1;
+      chScore += 100 * chMulti;
+      flashTable('rgba(200, 255, 0, 0.4)');
+    } else {
+      clicked.classList.add('miss');
+      setTimeout(() => correct.classList.add('correct-flash'), 350);
+      chStreak = 0;
+      chMulti = 1;
+      chScore += 25;
+      flashTable('rgba(255, 51, 68, 0.4)');
+    }
+
+    document.getElementById('ch-score').textContent = chScore;
+    document.getElementById('ch-multi').textContent = chMulti;
+    document.getElementById('ch-streak').textContent = chStreak;
+
+    const reveal = document.getElementById('ch-reveal');
+    reveal.classList.add('show', isHit ? 'is-hit' : 'is-miss');
+    const verdict = isHit
+      ? `🎯 HIT · ${mechFull[b.answer]} · +${100 * chMulti}${chMulti > 1 ? ' (×' + chMulti + ')' : ''}`
+      : `💢 MISS · IT WAS ${mechFull[b.answer]} · +25`;
+    reveal.innerHTML = `<div class="ch-verdict">${verdict}</div><div class="ch-why">${b.why}</div>`;
+
+    if (chIndex < chests.length - 1) {
+      document.getElementById('ch-next').style.display = 'inline-block';
+    } else {
+      document.getElementById('ch-final').textContent = chScore + ' · max streak ' + chMaxStreak;
+      document.getElementById('ch-end').style.display = 'block';
+      document.getElementById('ch-reset').style.display = 'inline-block';
+    }
+  }
+
+  function nextChest() {
+    chIndex++;
+    loadChest(chIndex);
+  }
+
+  function resetChest() {
+    chIndex = 0;
+    chScore = 0;
+    chMulti = 1;
+    chStreak = 0;
+    chMaxStreak = 0;
+    document.getElementById('ch-score').textContent = 0;
+    document.getElementById('ch-multi').textContent = 1;
+    document.getElementById('ch-streak').textContent = 0;
+    loadChest(0);
+  }
+
+  // ============= PAGE NAV =============
+  const pageNames = ['WELCOME', 'THE SCIENCE', 'MYTH BUST', 'CHEST OPEN', 'DISCUSSION', 'CLOSING'];
+
+  function showPage(i, btn) {
+    document.querySelectorAll('.page').forEach((p, j) => p.classList.toggle('active', j === i));
+    document.querySelectorAll('.nav-pad').forEach((b, j) => b.classList.toggle('active', j === i));
+    document.getElementById('now-page').textContent = pageNames[i];
+    window.scrollTo({ top: document.querySelector('.section-header').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  function selectOption(el) {
+    el.closest('.options-grid').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Keyboard shortcuts: 1-5 on science page open mechanisms; otherwise 1-6 jump pages
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const k = e.key;
+    if (['1','2','3','4','5','6'].includes(k)) {
+      const idx = parseInt(k, 10) - 1;
+      const sciencePage = document.querySelectorAll('.page')[1];
+      if (sciencePage && sciencePage.classList.contains('active') && idx < 5) {
+        toggleMech(idx);
+      } else if (idx < 6) {
+        showPage(idx);
+      }
+    }
+  });
+
+  loadScenario(0);
+  loadChest(0);
+</script>
+  </div>
+</body>
+</html>
